@@ -1,4 +1,5 @@
 // libIGMath.dll: names the xmen2 port uses (its header constants and overrides).
+igMatrix44f_multiplySSE = 0x100192A0; // type:func
 igMatrix44f_multiply = 0x10019520; // type:func
 igMatrix44f_invert = 0x1001B540; // type:func
 igMatrix44f_adjoint = 0x1001B5E0; // type:func
