@@ -12,3 +12,5 @@ Skin_BlendPositions = 0x10022DF0; // type:func
 Skin_RigidPositions = 0x10022E80; // type:func
 imp_igResultSuccess = 0x10029214;
 imp_igResultFailure = 0x10029218;
+igVec4f_OneVector = 0x1008A510;
+igVec4f_ZeroVector = 0x1008A670;
