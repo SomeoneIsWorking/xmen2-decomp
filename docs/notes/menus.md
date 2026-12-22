@@ -1376,21 +1376,30 @@ string in `XMen2.exe` and no other package names `options_controller`; the
 PC Options' `label_controllersetup` row (in the row table at `0x006e6894`)
 is absent from `options.xmlb`. Only the console opens it.
 
-## Options' port rows (plan #203)
+## Options' port pages (plans #203, #218)
 
-The port's settings are rows of the retail Options menu. The menu file the
-game opens (`ui/menus/options.engb`, or the language's own) is derived from
+Options is the retail `CMenuOptions` with the port's rows in it. The menu file
+the game opens (`ui/menus/options.engb`, or the language's own) is derived from
 the player's install on first open into `<save dir>/derived/ui/menus/` and
 served in its place (`src/native/derived_menus.cpp`, through the
-`k32_set_asset_deriver` seam; Options' rule in
-`src/native/options_menu_derived.cpp`): one text item `port_option_<key>` per row of
-`src/native/port_option_rows.cpp`, inserted after Accept and chained between
-Vibration and Accept, so retail focus walks them with the pad and keys. Each
+`k32_set_asset_deriver` seam; the rule in `src/native/options_menu_derived.cpp`):
+one text item `port_option_<key>` per port row of
+`src/native/port_option_catalog.cpp`, 126 items of the 175 an item pool holds.
+Every page's rows are their own up/down ring, so retail focus walks the shown
+page with the pad and keys, and the focused item says which page is shown. Each
 runs `usecmd`/`rightcmd` `port_option_next` and `leftcmd` `port_option_prev`,
-which step the row the menu has focused. The rows draw as a column right of
-the retail panel (`src/native/options_port_column.cpp`), which also takes a
-pointer on it. A text item with no IGB node loads, is focusable and draws
-nothing of its own.
+which step the row the menu has focused or open the page it links to. A text
+item with no IGB node loads, is focusable and draws nothing of its own.
+
+`CMenuOptions::onBack` is `0x005cbc00` (`+0x24`, no arguments, 2 in eax). It
+discards the player's changes before it closes: slot `0x1c` of the options
+object (`FUN_0048fed0`, static `0x0072c530`, vtable `0x00689994`) with 2 copies
+the `0x23`-byte block at `+0x22c`, taken when the menu opened, over the options
+at `+0x04`, and slot `0x50` applies them. Slot `0x58` reads whether they
+changed (bit 0 of `+0x454`). Accept (`0x005f1c70`) applies them and runs
+`saveloadProcess(2)`. The port has no Accept: a setting is saved as it changes,
+its onBack goes up a page without the discard, and it copies the options over
+the block before retail closes the menu.
 
 A text box (vtable `0x006a362c`) keeps each line it is given (count
 `+0x21630`, at most `0x80`) and holds glyphs of the shared glyph pool
@@ -1398,8 +1407,8 @@ A text box (vtable `0x006a362c`) keeps each line it is given (count
 lines and clears them (`FUN_005ef1a0`). The callback runs only for a box the
 scene renders through its item's node, so a line put into a node-less item's
 box is never shown and never freed: measured, the port rows' twelve boxes
-emptied the pool within seconds and every menu's text vanished. The column
-draws its text through `label_accept`'s box when that label draws. Model
+emptied the pool within seconds and every menu's text vanished. The screen
+draws its text through `title`'s label when that label draws. Model
 items' boxes (`title`, `accept`) carry the panel's x but not the scene's z;
 heights come from the text labels.
 
@@ -1411,10 +1420,10 @@ next lookup that misses spins in `_stricmp` forever. Measured: registering a
 command per row direction (26) hung the menu boot at Loading, its
 `mainmenuexit 1` never found. The port registers four.
 
-### The Controls and Key Bindings pages
+### What separate menus for pages needed
 
-`port_controls` and `port_bindings` are new menu names served a copy of
-Options' file (`derive_options_page`). What was found making them:
+The port once gave Controls and Key Bindings menus of their own, served a copy
+of Options' file. What was found making them:
 
 - A new name opens as `CMenuOptions` with Options' art: the MENU's
   `igb=x2m_options` names it, not the menu's own name.
@@ -1424,8 +1433,7 @@ Options' file (`derive_options_page`). What was found making them:
 - A menu opens its package `packages/generated/maps/package/menus/<name>.pkgb`
   first. Without one, the page draws from the art Options' package loaded,
   which is gone once Options closes for the second time: the page then loads
-  all its items, focuses one and draws nothing, every item's box zero. Each
-  page is served `options.pkgb` (`derived_menus.cpp:package_source`).
+  all its items, focuses one and draws nothing, every item's box zero.
 - Options has `no_stack=true`, so Back from a page went to the main menu.
   Without it Back returns to Options, and Back again to the main menu.
   `closecmd` on a MENU did nothing.
