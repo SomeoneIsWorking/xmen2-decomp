@@ -173,6 +173,21 @@ in mode 1 an entity beyond 1680 world units is dropped and an objective
 (types `0x13`, `0xe`, `0xf`) is clamped to that radius. So mode 1 is a disc
 of 1680 × scale + half a marker: 92 of 384 units, nearly half the height.
 
+The builder is `0059fa70` (thiscall, `ret 0xc`, vtable slot `0069db84`), run
+every frame the map is on. `this`: `+8`/`+c` the map's origin in cells (one
+short each), `+10` vertices (`short x, short y, u32 argb`), `+14` a 41 x 41
+table of strips by cell, `ffffffff` where there is none. A strip is its vertex
+count and then that many vertex indices, shorts. The first argument is the
+vertex array: virtual `+8` locks it and fills `008a61a4`..`c0` (count,
+strides, write pointers, capacity), `+18` ends it with `(1, count)`. Strips
+within `cells` of the hero are joined by two vertices of alpha 0.
+
+A vertex the player has not been near is blue with alpha 0; one with unseen
+map 240 units to any side gets `0x77`; the others keep their own colour. What
+has been seen is the fog singleton (`00596890`, vtable `0069d5cc`): 82 x 82
+bits from `+4`, 120 world units each, set while unseen, origin shorts at
+`+350`/`+352`; virtual `+18` (`00596640`) is the test.
+
 On touch, `hud_minimap.cpp` wraps the update. While the mobile layout is in
 use and the mode is 1 it writes the layout's minimap square into the centre
 and sets the scale to (radius − half a marker) / 1680, so the art, the fade
