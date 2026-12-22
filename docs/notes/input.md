@@ -75,3 +75,22 @@ The touch stick also starts its travel at the game's walk minimum
 (`ThumbStick::kWalkStart`, 0.33): past its own small dead zone the first bit
 of travel is the slowest walk, so the whole ring steers instead of its inner
 third doing nothing.
+
+## Physical codes, and the two triggers
+
+`FUN_00627650` resolves a pad binding's code. `0x01..0x14` go through
+`FUN_006273b0`: the signed halves of the `DIJOYSTATE2` axes, then the POV's four
+directions. `0x15..0x31` are the bytes of the button array at state `+0x30`,
+read as 1.0 or 0.0; the ten buttons of a 360 pad use `0x15..0x1e`.
+
+DirectInput reports a 360 pad's triggers as the two ends of one axis, codes
+`0x05` (left) and `0x06` (right). Held together they cancel, and either one
+alone counts only past the 0.75 press point above. The Xbox release reads them
+as two buttons.
+
+## The menus read the working bank
+
+Menus take Accept and Back from rows 4 and 5 (LowAttack, HighAttack) of the
+working bank, controllers 4..7, as a fight does. Putting another pad code on
+those rows of the working bank swaps Accept and Back in the pause menus, with
+the menu bank (12..15) unchanged.
