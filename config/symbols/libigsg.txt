@@ -2,6 +2,8 @@
 FrustCull_TestBox = 0x10047470; // type:func
 FrustCull_BoxCorners = 0x10047570; // type:func
 FrustCull_ClassifyCorners = 0x100478E0; // type:func
+Enbaya_Step = 0x1006DDE0; // type:func
+Enbaya_Poses = 0x1006E300; // type:func
 imp_ProjectionMatrixAttrIndex = 0x10070310;
 imp_ViewMatrixAttrIndex = 0x10070314;
 c_FloatZero = 0x10077BA8;
