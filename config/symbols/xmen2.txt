@@ -1,6 +1,10 @@
 // XMen2.exe: names the xmen2 port uses (its header constants and overrides).
 TouchPointerDispatch_FrameUpdate = 0x00401D70; // type:func
+FxTrail_Axes = 0x00404570; // type:func
 MenuScene_PackColor = 0x0040BE00; // type:func
+FxTimed_Progress = 0x0040BE80; // type:func
+FxTrail_Fade = 0x0040C080; // type:func
+FxTrail_Draw = 0x0040C0E0; // type:func
 Actor_GetStats = 0x0041D5A0; // type:func
 Actor_FromHandle = 0x0041FB10; // type:func
 Actor_GetUpEnd = 0x004220D0; // type:func
@@ -34,6 +38,9 @@ GameState_Get = 0x004B2880; // type:func
 Stats_GetLevel = 0x004B87C0; // type:func
 StickAxisOverride_FN_PADS = 0x00551ED0; // type:func
 MenuScene_Release = 0x00575980; // type:func
+VertexWriter_Begin = 0x00583FC0; // type:func
+VertexWriter_AddTextured = 0x00584120; // type:func
+VertexWriter_End = 0x00584600; // type:func
 MenuText_Language = 0x0058A3A0; // type:func
 CutsceneDialogue_FN_AUDIO = 0x00592480; // type:func
 Fog_IsUnseen = 0x00596640; // type:func
