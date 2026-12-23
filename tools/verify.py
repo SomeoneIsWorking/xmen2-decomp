@@ -3,7 +3,7 @@
     uv run --frozen python tools/verify.py <install dir>
 
 Each image in config/images.toml must be in the install with its size and SHA-256. Exits
-non-zero on any failure. The symbol map's rules are x86port's tools/symbol_constants.py.
+non-zero on any failure. The maps' rules are symbol-constants' symbol_constants.py.
 """
 
 import hashlib
