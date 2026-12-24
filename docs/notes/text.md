@@ -121,9 +121,9 @@ pixels and submits them before the stock ASCII in the same semantic text draw:
    including for a string containing only one controller glyph.
 3. `prompt_glyph_batch.cpp` brackets
    `Gap::Gfx::igDxVisualContext::drawNonIndexed` at libIGGfx `0x100352d0`.
-   Its nested `updateContextState` override at `0x10034e60` super-calls first,
-   then submits the queued SVG quads with the engine's finalized transform.
-   Control returns to the stock draw for the ordinary text around them.
+   The body runs `updateContextState` (`0x10034e60`) and then draws; the queued
+   SVG quads go in just before that draw reaches the device, with the engine's
+   finalized transform, and the ordinary text follows them.
 4. `gpu_prompt_glyphs.cpp` owns the retained RGBA textures and vertex buffer
    and submits a `GpuDraw` per texture from the queued rectangles. The
    pixels come from the shared `port-assets` sets: controller icons and the
@@ -274,13 +274,12 @@ the stock text plane returns inside libIGGfx `drawNonIndexed` at `0x10035489`,
 whose owning body begins at **`0x100352d0`**.
 
 `prompt_glyph_batch.cpp` overrides that outer body only to bracket its lifetime.
-When its nested `updateContextState` at **`0x10034e60`** runs, the override
-super-calls the engine body first. `ui_transform.cpp` independently mirrors the
+The body runs `updateContextState` (**`0x10034e60`**) and then draws, so at that
+draw the transform is final. `ui_transform.cpp` independently mirrors the
 converted projection, world and view outputs of `computeMatrix_Dx` at
-**`0x1003ec10`**, then publishes the complete engine-owned MVP. The port
+**`0x1003ec10`** (for the world matrix, selector 1 and 10 to 13, that is the input's own address in `*output`), then publishes the complete engine-owned MVP. The port
 submits the queued SVG rectangles in the stock `(x,0,y)` text plane at that
-point, before control returns to `drawNonIndexed` and the stock ASCII is
-submitted. No matrix is reconstructed from lowered D3D state.
+point, before the stock ASCII is submitted. No matrix is reconstructed from lowered D3D state.
 
 The port-owned atlas is RGBA, retained and uploaded by
 `gpu_prompt_glyphs.cpp`. Each harvested rectangle becomes two triangles with
