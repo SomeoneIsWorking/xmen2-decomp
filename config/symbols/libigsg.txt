@@ -2,10 +2,14 @@
 FrustCull_TestBox = 0x10047470; // type:func
 FrustCull_BoxCorners = 0x10047570; // type:func
 FrustCull_ClassifyCorners = 0x100478E0; // type:func
+FrustCull_Node = 0x100485B0; // type:func
+Traversal_Dispatch = 0x10063410; // type:func
+TraverseGroup_Visited = 0x10063579; // the return of its call to Traversal_Dispatch
 Enbaya_Step = 0x1006DDE0; // type:func
 Enbaya_Poses = 0x1006E300; // type:func
 imp_ProjectionMatrixAttrIndex = 0x10070310;
 imp_ViewMatrixAttrIndex = 0x10070314;
+imp_AABoxMeta = 0x1007096C;
 c_FloatZero = 0x10077BA8;
 c_FloatOne = 0x1007BB0C;
 g_GuardBandScale = 0x1014F4EC;
