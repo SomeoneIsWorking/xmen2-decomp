@@ -40,6 +40,7 @@ RetailMenuModel_ManagerRva = 0x004AFF18; // type:label
 PopupDialog_SingletonRva = 0x004B13EC; // type:label
 GameState_Get = 0x004B2880; // type:func
 Stats_GetLevel = 0x004B87C0; // type:func
+PlayerManager_SeatController = 0x005517B0; // type:func
 StickAxisOverride_FN_PADS = 0x00551ED0; // type:func
 MenuScene_Release = 0x00575980; // type:func
 VertexWriter_Begin = 0x00583FC0; // type:func

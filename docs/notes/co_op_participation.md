@@ -95,3 +95,15 @@ validation item. A separate None-assignment falsifier used the retail Players
 page to toggle P2: the next safe pump logged `join=0x00 leave=0x02`, and the
 live retail query was back to mask `0x1`. That proves continuous enforcement
 can show the opposite answer rather than merely replaying the initial leave.
+
+## Seating a player
+
+`FUN_00551720(manager, player, local)` (vt `+0x38`, ret 8) gives a player a controller. A remote
+player takes the first untaken one. A local player takes the controller used last (vt `+0x60`, then
+vt `+0x64`; both -1 until a press, and again after a return to the front end), and if neither can be
+had, any: `FUN_005517b0(manager, player, 4)`. That function (thiscall, ret 8, controller or -1) takes
+the named controller for 0 to 3; for 4 it walks the `igControllerManager` at `+0x2c` for a connected
+one whose taken byte (`+0x18 + controller`) is not 1. The game never adds a controller to that list,
+so its data pointer is NULL and `getController` faults. Hosting (Post Game) and joining (the join
+callback `FUN_00607810`) both reach it. `src/native/controller_seat.cpp` answers the "any" case with
+the first untaken local controller.
