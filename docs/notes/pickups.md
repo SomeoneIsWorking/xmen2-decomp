@@ -33,6 +33,20 @@ Save restore goes through `FUN_00479fc0`, and the item-change path through
 The other setModel caller, `CPhysicalEntity` definition read `FUN_00475510`,
 removes an entity whose model fails. Only pickups survive a failed model.
 
+## How a drop falls
+
+A physical entity that moves thinks every frame (`FUN_00475d10`, vt `+0xf0`, reschedules it with no
+delay while a velocity is set, else after `+0x154` = 0.05 s). The think is `FUN_00476220` (thiscall
+entity, ret 4):
+
+- `dt = now - [entity+0x150]`, game time `FUN_0045fe60`, with no upper bound.
+- `FUN_00475f50(entity, float move[6], dt)` fills the translation and rotation: velocity
+  (`+0x138`, `+0x144`, last step's copies of `+0x120`, `+0x12c`) times dt, or the way to the path's
+  (`FUN_00475330`, object `+0x190`) or the attraction's (vt `+0x174`, `+0x180`/`+0x184`) current point.
+- vt `+0x128` (`FUN_00496f20` for a pickup) sweeps the move, bounces on what it hit and adds
+  gravity times dt to the velocity.
+- `[entity+0x150] = now`, then the reschedule above.
+
 ## setModel
 
 `FUN_004730f0` (thiscall path, flags; ret 8; AL = attached), with the

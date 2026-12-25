@@ -73,3 +73,11 @@ Measured: Continue, `loadmap act1/deadzone/deadzone2`, `/script` with
 `spawn('_ACTIVE_HERO_','_ms_ss_mikhailranger_a','x2_spawn',' 120 0 0 ',' 0 0 0 ')`
 created handle 1787 at (2860, 1460, 2) beside the party, and the trace named
 the same handle (`tools/live_case.py ranger-render`).
+
+## The script cache
+
+`runscript` parses a script file once per level and keeps it under its name. The cache is the object
+at `*0x00787740` (0x3a284 bytes, made on first use by `FUN_004d8770`): `FUN_004d6980` looks a name
+up, `FUN_004d86c0` takes one of 120 (`0x78`) slots, counted at `+0x261a8`, and returns NULL when all
+are taken. The loader `FUN_004a11c0` does not check that, so the 121st distinct script of a level
+faults in `FUN_004d5eb0` at address `0x19c`.
