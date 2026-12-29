@@ -36,18 +36,19 @@ when opened because it reads the same owner.
 - P1 becomes active by default when eligible. Persistent settings require P1
   to have at least one device because a zero-primary-player state is not a
   supported host configuration.
+- A controller nobody was chosen for is P1's when P1 has none; any other plays
+  for nobody until Start on it is answered or it is assigned.
 - P2–P4 assignment establishes eligibility only. An assigned inactive player
   remains inactive until a rising Start/Pause action from that assigned source.
 - Losing the assignment requests leave. Disconnecting a still-assigned stable
   or session-only controller does not: its identity remains eligible but
   unresolved, and no other controller may roam into the slot.
 - Only P1 may own keyboard plus controller. P2–P4 own one effective device,
-  keyboard or controller. A process-lifetime transient controller temporarily
-  suppresses their persisted source without destroying it.
+  keyboard or controller.
 - Assigning a device to a seat another device holds moves the displaced
   device to the seat the assigned device left, when that seat can hold it;
   only a device displaced by one that had no seat goes off. Session-only pads
-  follow the same rule.
+  follow the same rule and are not saved.
 
 ### Seats are not game players in a network session
 
@@ -86,7 +87,7 @@ retail joined mask separately from the pad manager's binding/action state.
 Static executable structure and shipped menu assets prove ownership and ABI.
 Pure and production-seam tests prove assignment exclusivity, default P1,
 assigned-without-join, exact-source Start join, continuously enforced None,
-disconnected reservation, transient override, and no serialization. A bounded
+disconnected reservation, and session-only pads not saved. A bounded
 synthetic-pad run observed retail mask `0x1` before and after assigning P2,
 `0x3` only after that exact pad's Start, and `0x1` after clear. The retail pause
 Players page opened at `0x3` with P1/P2 green and P3/P4 red. This machine has

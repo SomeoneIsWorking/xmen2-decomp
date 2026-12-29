@@ -532,6 +532,24 @@ footer to onMouse. The page's footer prompts (`$MENU_BACK Back`, ...) are three
 most `[0x00680030]`. `x2::native::popup` (`src/native/popup_dialog.hpp`) owns
 these offsets; `x2::menu::PopupSnapshot` is this page.
 
+- **Asking** through the vtable: `+0x14(page)` begins a page, `+0x18(text)`
+  its title, `+0x1c(text, script, script2, accept closes, second closes,
+  disabled)` (`ret 0x18`) adds an entry, `+0x34(entry)` lights one,
+  `+0x38(allowed)` lets Back close it, `+0x68` shows it and `+0x6c` closes it.
+  The texts are copied. Close (`FUN_005eb930`) begins its page anew, which sets
+  the selected entry at the page's `+0x155b` to -1: a question without scripts
+  has to read its answer before that. A popup does not stop the level: the
+  extraction point (`0x004a6d80`) shows it and then calls the game owner's
+  `+0x7c(1)` (`FUN_0046dce0`, bit 5 of its `+0x728`, read by `+0x80`), which
+  closing the last popup clears.
+- **The mouse** (`FUN_005ea2c0`): each row is as high as its text, cut to a
+  whole number, from the title's own height down. A press notes the entry lit
+  before it and sets the popup's `+4`; any move over a row sets `+4` too, and
+  the popup's update clears it. A release counts only while `+4` is clear on the row
+  that was lit at the press, so press, release and the last move have to be in different frames.
+  After 200 ms or so a held button repeats as message 0x210 each frame, which
+  sets `+4` again after the update: the game ignores the release of a slow click.
+
 - **Models** `FUN_005e95a0` (init, `+0x00`) loads one entity each through
   `FUN_005e9510(name, &entity)`: the frame `ui/hud/dialog` at `p+0x4040`, the
   arrows `ui/models/m_review_list_arrow` at `+0x4044`/`+0x4048` and the bar
