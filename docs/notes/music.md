@@ -35,3 +35,11 @@ The pieces were encoded as one ADPCM stream, so the decoder arrives at each
 piece from the other track's last sample and takes up to nine or so frames of
 largest steps to reach the new track. That is a click in every track at every
 piece, about three times a second, in the shipped files.
+
+## Stopping every sound
+
+`SoundManager_FadeOutAndStopAll(seconds)` (`0x0058fc70`, vtable `0x0069d1ac` +0x80) lowers the effects and music volumes
+in steps over `seconds`, sets them to zero, stops everything (+0x78, `0x00591ef0`) and puts the volumes back. After each
+step it runs `SoundManager_TickFor160ms` (`0x0058fdf0`), which calls the manager's tick (+0x2c, `0x0058f9a0`) in a loop
+until 0.16 s have passed (`0x0069d260`). The frame stands still for as long. Opening Options goes through it twice; every
+movie change and level load through it at least once.
