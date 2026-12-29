@@ -831,6 +831,21 @@ the names are unique. A record holds:
 | `+0x170` | display name, 32 bytes (`Sabretooth`, `Jean Grey` for `Phoenix`, `Professor X`) |
 | `+0x28e` | unlock id, `short` |
 
+The table is filled once a run: the game manager's start (`0x0046b750`) calls
+its vfunc `+0`, `FUN_0044bab0`, which reads `data/herostat` (21 heroes, the
+first the stand-in `default`) and `data/npcstat`; vfunc `+0x4` (`0x0044b660`,
+jumping to `+0x20`, `0x0044b1f0`) empties it. `resetgame` (`0x005f2e70`) calls
+vfunc `+0x8` (`0x00448960`): it puts back the values the table had after it was
+filled and reads no file. A load (`0x0046e2b0`) resets nothing: it takes the
+party out of the level (the game object's vfunc `+0x148`), then has vfunc
+`+0xa4` (`0x0044b970`) read the save's heroes into the table by their place.
+
+`resetgame` also clears the four players' heroes (handles at `0x0070b814`). A
+load after it leaves them clear when no input was given since the last level:
+nobody has a hero and the camera shows nothing. `0x0048ecf0` on the player
+manager (`0x0048de40`) makes it a one-player game again and gives that player
+the first living hero nobody has (`0x00420860`).
+
 The card draw (`FUN_005bdf50`) names the hero `+0x170` when the unlock object
 (`FUN_0048fed0`, the static `0x0072c530`) reports the id unlocked (vfunc
 `+0x38`, `FUN_0048f770`: bit `id` of `+0x1c0`, ids below `0x129`) or when bit 0

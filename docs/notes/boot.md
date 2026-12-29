@@ -178,6 +178,15 @@ Normal menu presentation still rescans the save directory separately so
 Continue visibility can reflect saves created or deleted after boot; that is
 live menu state rather than the cached boot request.
 
+The map manager's part of a save is `0x00484a60` (write) and `0x00484b70`
+(read; arguments: the save's stream and the mode, 3 being a read that sets no
+team). Its state is at `map+0x3b0`; the mission block, `0x26c` bytes at
+`state+0x1ad68`, ends the part and holds the team as four names of `0x20` bytes
+at `+0xa4`. After reading it, `state+0x1afd4` is 1 until the level is up, and
+each name goes through a string handle (`0x00425bf0`) to the game object's
+vfunc `+0xf0` (`0x0046c810`: slot 0 to 3, pointer to the handle), which checks
+nothing: a name in no hero record is a hero that is played and not drawn.
+
 The retail load does not deserialize immediately after the payload read.
 Manager owner 0x004b1280 builds LOAD SUCCESSFUL and sets state 1; the dialog's
 Enter callback 0x0049f140 invokes manager vslot `+0x58`. Native Continue retains
