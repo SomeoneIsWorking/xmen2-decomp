@@ -1678,6 +1678,18 @@ Goods` and eight `NOT AVAILABLE` with Overview lit (14 lines: grade, course,
 objectives and three awards); Right lit Status (`Status: Incomplete`,
 `Recommended Level: 1`); Enter on the course opened `team` (`CMenuTeam`).
 
+## The party's buttons and the footer lines
+
+- `FUN_005de220` (thiscall menu) reads the party's buttons. `$MENU_OTHER` (Y)
+  opens the selected hero's details; Accept (A) has a meaning only while a team
+  is being chosen (`DAT_008b134c & 4`), where it replaces a hero.
+- `FUN_005bc6b0(menu + 0x2f4; slot, text)` sets a footer, putting `~05` before
+  the text itself; the menu's vtable `+0x68` shows them on `desctext1..5`
+  (Details is slot 3, `desctext4`).
+- `CMenuItemText`'s draw `0x005c61d0` ends in `FUN_005eecf0(box; x, z, w, h,
+  scale, align, colour, text, -1)`, scale 1. `item + 0x98` and bit 0 of
+  `item + 0x54` choose the lit colour, which a `~05` mark overrides.
+
 ## What is NOT established
 
 - **No per-item text measurement.** The hit box comes from the item's scene

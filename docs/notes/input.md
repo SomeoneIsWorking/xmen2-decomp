@@ -94,3 +94,22 @@ Menus take Accept and Back from rows 4 and 5 (LowAttack, HighAttack) of the
 working bank, controllers 4..7, as a fight does. Putting another pad code on
 those rows of the working bank swaps Accept and Back in the pause menus, with
 the menu bank (12..15) unchanged.
+
+## The Use button in play
+
+`FUN_0042dbf0` fills a command: a mask of the buttons held, then one of those
+pressed. Bits: 4 attack, 5 smash, 6 jump, 7 powers (right trigger), 8 use and
+guard (X).
+
+- `0x004fce50(handler; hero, command)` picks the move the pressed buttons chain
+  to from the hero's own move (`hero + 0x378`). `FUN_00427c80(hero; action)`
+  returns that chained move or 0 (1 attack, 3 guard, 0x1a fallback);
+  `FUN_00427ca0(hero; name handle *)` finds a move by name;
+  `FUN_0042c340(hero; move, 1)` starts one.
+- Idle and running chain "guard" to `guarddecide` (`Data/shared_nodes.XMLB`),
+  handler `ch_guard_decide`, start `0x004ec090`. It uses the target at
+  `hero + 0x774`; without one it looks 48 units ahead and starts `grabstart` (heroes
+  with the Grab skill), `pickupobjectstart`, or `grabfallback` for an enemy the
+  hero cannot grab; otherwise nothing. The moves of a combination chain guard to
+  nothing.
+- `hero + 0x3d4` is the player's number, bit 2 of `hero + 0x3d8` is set in flight.
