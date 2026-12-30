@@ -182,6 +182,10 @@ vertex array: virtual `+8` locks it and fills `008a61a4`..`c0` (count,
 strides, write pointers, capacity), `+18` ends it with `(1, count)`. Strips
 within `cells` of the hero are joined by two vertices of alpha 0.
 
+The array holds `0x2000` vertices, the number in `00584dc3` (`push imm32`), which makes every geometry of kind 5
+(`00584c60`). It is `+c` of the array, and the builder drops what goes past it. The game's own 10 cells stay below it; all
+of a large level does not.
+
 A vertex the player has not been near is blue with alpha 0; one with unseen
 map 240 units to any side gets `0x77`; the others keep their own colour. What
 has been seen is the fog singleton (`00596890`, vtable `0069d5cc`): 82 x 82

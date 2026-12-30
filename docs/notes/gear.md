@@ -16,3 +16,15 @@ stash), `005a9ef5` and `005a9f45` (`005a9f45` with kind 4), and shown by `005d33
 In a save the items are a count and then each item in turn, carried and stored in one list, followed by the items lying
 in the level, again a count and up to 150 of them. Reading makes one pool item for each and skips an item's bytes when
 the pool is empty, which would put the rest of the read out of step.
+
+Each limit is a number in its instruction: two bytes where it is compared (`cmp ax, imm16`), one signed byte where it is
+shown (`push imm8`), so up to 127 fits in place.
+
+The pool is only used through its vtable (`006884a8`) and made only by `00483610` (`0x3c60` bytes): items of `0x34` bytes
+from the object's start, the count in use at `+3850`, handles at `+3854`, the mask and shift at `+3c54` and `+3c58`.
+
+The stash's list box takes one of the 128 text records all list boxes share (`menus.md`) for each piece, so a stash of
+more than that could not be listed.
+
+A save has room for `0x2fc00` bytes and drops what does not fit without a word (`004688f0`). An early save uses `0x25300`;
+a piece is 4 bytes and three lists of a few bytes more.
