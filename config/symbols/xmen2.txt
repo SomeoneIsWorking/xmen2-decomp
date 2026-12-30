@@ -36,6 +36,7 @@ Players_Get = 0x0048DE40; // type:func
 Players_StartSingle = 0x0048ECF0; // type:func
 Unlocks_IsUnlocked = 0x0048F770; // type:func
 GameOptions_Get = 0x0048FED0; // type:func
+WalkGrid_Get = 0x004952F0; // type:func
 LanSession_MainMenuExitScript = 0x0049FB00; // type:label
 EntitySpawnProbe_SPAWN_HANDLER = 0x004A4420; // type:func
 Script_ExtractionPoint = 0x004A6B50; // type:func
