@@ -20,8 +20,16 @@ the pool is empty, which would put the rest of the read out of step.
 Each limit is a number in its instruction: two bytes where it is compared (`cmp ax, imm16`), one signed byte where it is
 shown (`push imm8`), so up to 127 fits in place.
 
-The pool is only used through its vtable (`006884a8`) and made only by `00483610` (`0x3c60` bytes): items of `0x34` bytes
-from the object's start, the count in use at `+3850`, handles at `+3854`, the mask and shift at `+3c54` and `+3c58`.
+The pool is only used through its vtable (`006884a8`: `004831f0` whether a handle is one in use, `00483270` gives an item
+back, `00483250` an item's address, `00483390` a new one's handle, 0 when none is left) and made only by `00483610`
+(`0x3c60` bytes). Behind the vtable: items of `0x34` bytes, constructed when taken (`004834d0`), the count in use at
+`+3854`, handles at `+3858`, the mask and shift of a handle's index at `+3c58` and `+3c5c`. `0047c990` reads through a null
+pointer when no item is left, so the original stops there.
+
+An item in a save (`00481610`, read by `00482b40`) is five bytes, its kind, `+2c`, `+2d`, the hero it is for (`+2f`, `ff`
+none) and where it is (`+2e`: 2 carried, 5 stored), then three lists of its effects, each a count and six bytes an effect.
+The effects come from a pool of the same form (`0045fb00`, vtable `00686598`): 375 of `0x14` bytes, the count in use at
+`+239c`. When none is left the item is without the effect.
 
 The stash's list box takes one of the 128 text records all list boxes share (`menus.md`) for each piece, so a stash of
 more than that could not be listed.
