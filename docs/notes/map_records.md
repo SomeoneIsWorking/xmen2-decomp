@@ -12,7 +12,7 @@
 | `00466020` | (index left out, or -1) packs the name table, dropping names no record uses |
 | `00484170` | (name) whether a map has a record |
 | `00485e40` | entering a map: looks its record up and puts it back (`004667e0`, `00465650`, `00465630`) |
-| `00484a90`, `00484b70` | write and read all of it in a save |
+| `00484a60`, `00484b70` | write and read all of it in a save |
 
 The owner: five records of `55e0` bytes, their count at `+1ad64`, `26c` bytes more at `+1ad68`, the time at `+1afd8`.
 
@@ -29,3 +29,6 @@ A record:
 | `+5278` | what is unexplored, `34c` bytes, as `Fog_Get` has it |
 | `+55c4` | five numbers of `004583f0` |
 | `+55d8` | the time it was made |
+
+The stream a save is written to and read from is `2fc00` bytes with the place in it, a pointer, behind them (`004688f0`,
+`00468940`). A name is put in the table by `0041a3c0` (table, text, bytes with the zero, 1).
