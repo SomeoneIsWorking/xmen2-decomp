@@ -840,6 +840,15 @@ filled and reads no file. A load (`0x0046e2b0`) resets nothing: it takes the
 party out of the level (the game object's vfunc `+0x148`), then has vfunc
 `+0xa4` (`0x0044b970`) read the save's heroes into the table by their place.
 
+The values the table had after it was filled are 22 blocks of `0x160` bytes at
+`table + 0xd588`, by an entry's place from 1; `0x004bc3a0` (`this` the record,
+the block) copies one back. In a block the four numbers (strength, speed, body,
+mind, a byte each) are at `+4`, in a record at `+8`. A save holds the same
+fields of each hero and the experience (stats object `+0x38`), not the name;
+`0x004b7d10` makes the level from the experience. `+0xbc` counts the skills a
+record holds: 1 for the stand-in `default`, whose four power slots at `+0xc4`
+name `power_attack`, `power_smash`, `power_boost` and `power_xtreme`.
+
 `resetgame` also clears the four players' heroes (handles at `0x0070b814`). A
 load after it leaves them clear when no input was given since the last level:
 nobody has a hero and the camera shows nothing. `0x0048ecf0` on the player
