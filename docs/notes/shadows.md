@@ -106,10 +106,10 @@ The explicit current policy is:
   UV cannot be classified and do not cast;
 - receiver: the same solid geometry, including programmable packets, plus lit
   fixed-function packets whose material is not emissive;
-- light: the first enabled, non-black directional light in the title's ordered
-  light array. Point and spot lights do not silently become shadow lights;
-- projection/update: each frame recovers the camera view-projection from the
-  first eligible fixed draw and unprojects its eight D3D clip corners. The
+- light: the first of the scene's own directional lights that is not black, or straight down where the scene has none
+  (below);
+- projection/update: each frame takes the camera from the scene as its render begins and unprojects the eight D3D clip
+  corners. The
   frustum's view depth is split into 4 cascades with the practical scheme
   (lambda 0.8 blend of log and linear splits). Each slice, extended back by a
   10% blend band into the previous cascade, is bounded by a sphere whose
@@ -140,6 +140,27 @@ These numeric values are visible enhancement policy, not reconstructed retail
 constants. The RmlUi Video page exposes an On/Off switch and resolution cycle,
 and persistence lives in `video.dynamic_shadows` /
 `video.shadow_resolution`.
+
+### The scene's own lights
+
+A level is drawn by a scene of the class whose virtuals lie at `0x0069cfdc` (constructor `0x0058e300`). Its render,
+`0x0058dd20`, picks the lights (`0x0058d2d0`), copies them into the scene graph and calls the render every kind of scene
+shares, `0x005837d0`, with the scene in ECX. That one runs the camera at scene+0x28 (`0x0056cad0`): projection to the
+visual context first, then `igCommonTraversal::setViewMatrix` (libIGSg `0x1003ce50`), then the walk and the draws.
+
+The chosen directional lights are at scene+0x1f9c, 0x40 bytes each, their number at scene+0x20a0, at most 4 used:
+
+| Offset | Field |
+|---|---|
+| 0x00 | kind: 2 lights the world, 3 (a light set named with `noworld`) the characters only |
+| 0x04 | direction, in the scene's world |
+| 0x10 | attenuation |
+| 0x1c | ambient |
+| 0x2c | diffuse |
+| 0x3c | on |
+
+Lamps are a list of their own (scene+0x1e94, count scene+0x1f98) and reach a draw as directional lights that point from
+the lamp to the object, as long as that way is (`0x00602670`). A draw alone therefore does not tell the sun from a lamp.
 
 ### Renderer ownership and skinned geometry
 

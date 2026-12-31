@@ -1,4 +1,5 @@
 // libIGSg.dll: names the xmen2 port uses (its header constants and overrides).
+igCommonTraversal_setViewMatrix = 0x1003CE50; // type:func
 FrustCull_TestBox = 0x10047470; // type:func
 FrustCull_BoxCorners = 0x10047570; // type:func
 FrustCull_ClassifyCorners = 0x100478E0; // type:func
